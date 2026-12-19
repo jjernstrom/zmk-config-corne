@@ -58,6 +58,13 @@
 */
 
 / {
+        macros {
+                te: te {
+
+                };
+
+        };
+
         keymap {
                 compatible = "zmk,keymap";
 
@@ -74,7 +81,7 @@
                    &kp LALT &mo 1 &kp RET    &kp SPACE &mo 2 &kp BSPC
                         >;
                 };
-                lower_layer {
+                symbol1_layer {
 // -----------------------------------------------------------------------------------------
 // |      |     |     |     |     |     |   |  *  |  7  |  8  |  9  |  +  | BKSP |
 // |      |     |     |     |     |     |   |  /  |  4  |  5  |  6  |  -  |  ^   |
@@ -88,7 +95,7 @@
                         >;
                 };
 
-                raise_layer {
+                symbol2_layer {
 // -----------------------------------------------------------------------------------------
 // |      |  $  |  @  |  #  |  !  |  &  |   |     |     |     |     |     |      |
 // |      |  \  |  {  |  [  |  (  |  |  |   |     |     |     |     |     |      |
@@ -101,5 +108,44 @@
                     	     &trans    &kp TILDE &kp UNDER  &trans   &trans   &trans
                         >;
                 };
-        };
+                 normal_edit_layer {
+// -----------------------------------------------------------------------------------------
+// | Esc |  End | Next Word |     | Redo    |   |----| Copy | Undo | Insert |       | Paste |     |
+// |     |      |           | Cut |         |   |----| Left | Down | Up     | Right |       |     |
+// |     |      |           |     | Vis Sel |   |----|      |      |        |       | Find  |     |
+//              |           |     |         |   |----|      |      |        |
+                        bindings = <
+   &trans  &kp DLLR &kp AT   &kp HASH  &kp EXCL  &kp AMPS   &trans   &trans       &trans       &trans       &trans &trans 
+   &trans  &kp BSLH &kp LBRC &kp LBKT  &kp LPAR  &kp PIPE   &kp LEFT &kp DOWN     &kp UP       &kp RIGHT    &trans &trans 
+   &trans  &trans   &kp RBRC &kp RBKT  &kp RPAR  &kp GRAVE  &bt BT_CLR   &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4
+                    	     &trans    &kp TILDE &kp UNDER  &trans   &trans   &trans
+                        >;
+                };
+                  visual_edit_layer {
+// -----------------------------------------------------------------------------------------
+// |      |  $  |  @  |  #  |  !  |  &  |   |     |     |     |     |     |      |
+// |      |  \  |  {  |  [  |  (  |  |  |   |     |     |     |     |     |      |
+// |      |     |  }  |  [  |  )  |  `  |   |     |     |     |     |     |      |
+//                    |     |  ~  |  _  |   |     |     |     |
+                        bindings = <
+   &trans  &kp DLLR &kp AT   &kp HASH  &kp EXCL  &kp AMPS   &trans   &trans       &trans       &trans       &trans &trans 
+   &trans  &kp BSLH &kp LBRC &kp LBKT  &kp LPAR  &kp PIPE   &kp LEFT &kp DOWN     &kp UP       &kp RIGHT    &trans &trans 
+   &trans  &trans   &kp RBRC &kp RBKT  &kp RPAR  &kp GRAVE  &bt BT_CLR   &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4
+                    	     &trans    &kp TILDE &kp UNDER  &trans   &trans   &trans
+                        >;
+                };
+                   raise_layer {
+// -----------------------------------------------------------------------------------------
+// |      |  $  |  @  |  #  |  !  |  &  |   |     |     |     |     |     |      |
+// |      |  \  |  {  |  [  |  (  |  |  |   |     |     |     |     |     |      |
+// |      |     |  }  |  [  |  )  |  `  |   |     |     |     |     |     |      |
+//                    |     |  ~  |  _  |   |     |     |     |
+                        bindings = <
+   &trans  &kp DLLR &kp AT   &kp HASH  &kp EXCL  &kp AMPS   &trans   &trans       &trans       &trans       &trans &trans 
+   &trans  &kp BSLH &kp LBRC &kp LBKT  &kp LPAR  &kp PIPE   &kp LEFT &kp DOWN     &kp UP       &kp RIGHT    &trans &trans 
+   &trans  &trans   &kp RBRC &kp RBKT  &kp RPAR  &kp GRAVE  &bt BT_CLR   &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4
+                    	     &trans    &kp TILDE &kp UNDER  &trans   &trans   &trans
+                        >;
+                };
+  };
 };
